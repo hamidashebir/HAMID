@@ -1,0 +1,2165 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Hamid Mo Exit Exam Tracker — BA in Management</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-fg: #ffffff;
+      --accent: #d97706;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --focus-ring: #2563eb;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --nav-height: 68px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-alt: #0f172a;
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border: #334155;
+      --primary: #2dd4bf;
+      --primary-hover: #14b8a6;
+      --primary-fg: #042f2e;
+      --accent: #fbbf24;
+      --danger: #f87171;
+      --danger-bg: #450a0a;
+      --success: #4ade80;
+      --success-bg: #052e16;
+      --warning: #fbbf24;
+      --warning-bg: #451a03;
+      --focus-ring: #60a5fa;
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: calc(var(--nav-height) + 24px);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    header.app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    button, select, input, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.05s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Dashboard Grid */
+    .dash-hero {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 120px;
+      height: 120px;
+    }
+
+    .ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 120px;
+      height: 120px;
+    }
+
+    .ring-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .ring-text strong {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .ring-text span {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-box .val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: block;
+    }
+
+    .stat-box .lbl {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .form-row-inline {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-weak {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+
+    .badge-status {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .badge-mastered {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success);
+    }
+
+    /* Course Cards */
+    .theme-header {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      font-weight: 800;
+      margin: 20px 0 10px;
+    }
+
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .course-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .course-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .course-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .course-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .topic-list {
+      list-style: none;
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .topic-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 40px;
+      padding: 4px 0;
+    }
+
+    .topic-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Pomodoro */
+    .pomo-display {
+      text-align: center;
+      padding: 20px 10px;
+      background: var(--surface-alt);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .pomo-time {
+      font-size: 3.2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    .pomo-mode {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .pomo-btns {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Quiz / Q&A */
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      min-height: 48px;
+      font-weight: 500;
+    }
+
+    .quiz-option.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .quiz-option.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .quiz-explain {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--warning-bg);
+      border: 1px solid var(--warning);
+      font-size: 0.9rem;
+    }
+
+    /* Charts */
+    .chart-box {
+      width: 100%;
+      overflow-x: auto;
+      padding-top: 8px;
+    }
+
+    /* Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 40;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 48px;
+    }
+
+    .nav-item[aria-selected="true"] {
+      color: var(--primary);
+    }
+
+    .nav-item span.ico {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    /* Modal */
+    dialog {
+      margin: auto;
+      width: min(92vw, 500px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      padding: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    dialog::backdrop {
+      background: rgba(15, 23, 42, 0.6);
+    }
+
+    .list-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .list-row:last-child {
+      border-bottom: none;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="brand">
+      <h1>Hamid Mo Exit Exam Tracker</h1>
+      <p>BA in Management • Ethiopia Exit Exam</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark or light mode" title="Toggle Theme">🌓</button>
+      <button type="button" class="icon-btn" id="openSettingsBtn" aria-label="Settings, Backup, and Course Manager" title="Settings">⚙️</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. DASHBOARD VIEW -->
+    <section id="view-dashboard" class="view active" aria-labelledby="tab-dashboard">
+      <div class="card">
+        <div class="dash-hero">
+          <div class="ring-wrap" role="img" aria-label="Overall syllabus completion progress">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="var(--border)" stroke-width="12" />
+              <circle id="progressRing" cx="60" cy="60" r="50" fill="none" stroke="var(--primary)" stroke-width="12"
+                stroke-dasharray="314.16" stroke-dashoffset="314.16" stroke-linecap="round" />
+            </svg>
+            <div class="ring-text">
+              <strong id="overallPct">0%</strong>
+              <span>Mastery</span>
+            </div>
+          </div>
+          <div>
+            <h2 style="font-size:1.1rem; margin-bottom:4px;">Exam Countdown</h2>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:10px;">
+              Target: <strong id="examDateLabel"></strong>
+            </p>
+            <button type="button" class="btn btn-sm" id="editExamDateBtn">Edit Exam Date & Goal</button>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <span class="val" id="daysLeftVal">60</span>
+            <span class="lbl">Days Left</span>
+          </div>
+          <div class="stat-box">
+            <span class="val" id="todayGoalVal">0/120m</span>
+            <span class="lbl">Today's Goal</span>
+          </div>
+          <div class="stat-box">
+            <span class="val" id="streakVal">0🔥</span>
+            <span class="lbl">Day Streak</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Auto-Suggested Plan -->
+      <div class="card">
+        <div class="card-title">
+          <span>Today's Smart Study Plan</span>
+          <button type="button" class="btn btn-sm" id="refreshPlanBtn">Refresh</button>
+        </div>
+        <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">
+          Prioritizes Weak (&lt;50% avg) &amp; Not Started courses based on your remaining days.
+        </p>
+        <div id="plannerList"></div>
+      </div>
+
+      <!-- Pomodoro Timer -->
+      <div class="card">
+        <div class="card-title">
+          <span>Pomodoro Focus Timer</span>
+          <span class="badge badge-status" id="pomoCycleBadge">25m Focus / 5m Break</span>
+        </div>
+        <div class="form-row">
+          <label for="pomoCourseSelect">Log Session To Course</label>
+          <select id="pomoCourseSelect"></select>
+        </div>
+        <div class="pomo-display">
+          <div class="pomo-mode" id="pomoPhaseLabel">Focus Session</div>
+          <div class="pomo-time" id="pomoClock" aria-live="off">25:00</div>
+          <div class="pomo-btns">
+            <button type="button" class="btn btn-primary" id="pomoStartBtn">Start</button>
+            <button type="button" class="btn" id="pomoPauseBtn">Pause</button>
+            <button type="button" class="btn" id="pomoResetBtn">Reset</button>
+            <button type="button" class="btn btn-sm" id="pomoSwitchModeBtn">Switch 25/5</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. COURSES VIEW -->
+    <section id="view-courses" class="view" aria-labelledby="tab-courses">
+      <div class="card">
+        <div class="card-title">
+          <span>Exit Exam Courses (16)</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-sm" id="loadOfficialNamesBtn" title="Switch between Placeholder Course 1-16 and Official MoE Management Courses">Official Names</button>
+            <button type="button" class="btn btn-primary btn-sm" id="addCourseBtn">+ Add Course</button>
+          </div>
+        </div>
+        <div class="form-row-inline" style="margin-bottom:0;">
+          <div>
+            <label for="filterTheme">Filter Theme</label>
+            <select id="filterTheme">
+              <option value="ALL">All Themes</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterStatus">Filter Status</label>
+            <select id="filterStatus">
+              <option value="ALL">All Statuses</option>
+              <option value="Not started">Not started</option>
+              <option value="Studying">Studying</option>
+              <option value="Revised">Revised</option>
+              <option value="Mastered">Mastered</option>
+              <option value="WEAK">Weak (&lt;50% Score)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="coursesContainer"></div>
+    </section>
+
+    <!-- 3. INTERACTIVE Q&A BANK (1,600 QUESTIONS: 100 PER COURSE) -->
+    <section id="view-quiz" class="view" aria-labelledby="tab-quiz">
+      <div class="card">
+        <div class="card-title">
+          <span>Interactive Q&amp;A Bank (100 / Course)</span>
+          <span class="badge badge-status" id="quizScoreBadge">0 / 0</span>
+        </div>
+        <div class="form-row-inline">
+          <div>
+            <label for="quizCourseSelect">Select Course</label>
+            <select id="quizCourseSelect"></select>
+          </div>
+          <div>
+            <label for="quizQuestionJump">Question # (1–100)</label>
+            <input type="number" id="quizQuestionJump" min="1" max="100" value="1" />
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" id="quizPrevBtn">← Prev</button>
+          <button type="button" class="btn btn-sm" id="quizNextBtn">Next →</button>
+          <button type="button" class="btn btn-sm" id="quizRandomBtn">🎲 Random</button>
+          <button type="button" class="btn btn-primary btn-sm" id="quizLogMockBtn">Save 10-Q Mini-Mock to Scores</button>
+        </div>
+      </div>
+
+      <div class="card" id="quizCard" aria-live="polite"></div>
+    </section>
+
+    <!-- 4. STUDY LOG VIEW -->
+    <section id="view-logs" class="view" aria-labelledby="tab-logs">
+      <div class="card">
+        <div class="card-title"><span>Log Study Session</span></div>
+        <form id="studyLogForm">
+          <div class="form-row-inline">
+            <div>
+              <label for="logCourse">Course</label>
+              <select id="logCourse" required></select>
+            </div>
+            <div>
+              <label for="logMinutes">Minutes</label>
+              <input type="number" id="logMinutes" min="1" max="600" value="45" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="logNotes">Topic / Notes</label>
+            <input type="text" id="logNotes" placeholder="e.g., Completed Chapter 2 & past questions" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Add Study Log</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Weekly Study Hours (Last 7 Days)</span></div>
+        <div class="chart-box" id="weeklyChartBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Recent Study Logs</span></div>
+        <div id="studyLogHistory"></div>
+      </div>
+    </section>
+
+    <!-- 5. PRACTICE SCORES VIEW -->
+    <section id="view-scores" class="view" aria-labelledby="tab-scores">
+      <div class="card">
+        <div class="card-title"><span>Log Mock / Past-Paper Score</span></div>
+        <form id="scoreForm">
+          <div class="form-row">
+            <label for="scoreCourse">Course</label>
+            <select id="scoreCourse" required></select>
+          </div>
+          <div class="form-row-inline">
+            <div>
+              <label for="scoreType">Exam Type</label>
+              <select id="scoreType">
+                <option value="Past Paper">Past Paper</option>
+                <option value="Mock Exam">Mock Exam</option>
+                <option value="Model Exam">University Model</option>
+              </select>
+            </div>
+            <div>
+              <label for="scorePercent">Score (%)</label>
+              <input type="number" id="scorePercent" min="0" max="100" required placeholder="e.g., 68" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Save Practice Score</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Score Trend</span>
+          <select id="trendCourseFilter" style="width:auto; min-height:36px; padding:4px 8px; font-size:0.85rem;">
+            <option value="ALL">All Courses</option>
+          </select>
+        </div>
+        <div class="chart-box" id="scoreTrendBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Course Averages &amp; Weak Flags</span></div>
+        <div id="courseScoreSummary"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav" role="tablist" aria-label="Primary Navigation">
+    <button type="button" class="nav-item" role="tab" id="tab-dashboard" aria-selected="true" data-target="view-dashboard">
+      <span class="ico">📊</span>
+      <span>Home</span>
+    </button>
+    <button type="button" class="nav-item" role="tab" id="tab-courses" aria-selected="false" data-target="view-courses">
+      <span class="ico">📚</span>
+      <span>Courses</span>
+    </button>
+    <button type="button" class="nav-item" role="tab" id="tab-quiz" aria-selected="false" data-target="view-quiz">
+      <span class="ico">❓</span>
+      <span>1600 Q&amp;A</span>
+    </button>
+    <button type="button" class="nav-item" role="tab" id="tab-logs" aria-selected="false" data-target="view-logs">
+      <span class="ico">⏱️</span>
+      <span>Study Log</span>
+    </button>
+    <button type="button" class="nav-item" role="tab" id="tab-scores" aria-selected="false" data-target="view-scores">
+      <span class="ico">📈</span>
+      <span>Scores</span>
+    </button>
+  </nav>
+
+  <!-- MODAL: EDIT EXAM DATE & GOAL -->
+  <dialog id="examModal">
+    <h3 style="margin-bottom:12px;">Exam Countdown &amp; Daily Goal</h3>
+    <form id="examSettingsForm">
+      <div class="form-row">
+        <label for="inputExamDate">Exam Date</label>
+        <input type="date" id="inputExamDate" required />
+      </div>
+      <div class="form-row">
+        <label for="inputDailyGoal">Daily Study Goal (minutes)</label>
+        <input type="number" id="inputDailyGoal" min="15" max="720" required />
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
+        <button type="button" class="btn" onclick="document.getElementById('examModal').close()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL: ADD / EDIT COURSE -->
+  <dialog id="courseModal">
+    <h3 id="courseModalTitle" style="margin-bottom:12px;">Edit Course</h3>
+    <form id="courseForm">
+      <input type="hidden" id="editCourseId" />
+      <div class="form-row">
+        <label for="editCourseName">Course Name</label>
+        <input type="text" id="editCourseName" required />
+      </div>
+      <div class="form-row">
+        <label for="editCourseOfficial">Official BA Management Title (Subtitle / Reference)</label>
+        <input type="text" id="editCourseOfficial" placeholder="e.g., Principles of Management" />
+      </div>
+      <div class="form-row">
+        <label for="editCourseTheme">Theme Group</label>
+        <input type="text" id="editCourseTheme" list="themeSuggestions" required />
+        <datalist id="themeSuggestions">
+          <option value="Theme 1: Core Management & Organizational Behavior"></option>
+          <option value="Theme 2: Marketing & Operations Management"></option>
+          <option value="Theme 3: Finance, Accounting & Quantitative Analysis"></option>
+          <option value="Theme 4: Strategy, Entrepreneurship & Business Law"></option>
+        </datalist>
+      </div>
+      <div class="form-row">
+        <label for="editCourseTopics">Checklist Topics (one per line)</label>
+        <textarea id="editCourseTopics" rows="5"></textarea>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:space-between; margin-top:14px;">
+        <button type="button" class="btn btn-danger" id="deleteCourseBtn">Delete</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn" onclick="document.getElementById('courseModal').close()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Course</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL: SETTINGS / EXPORT / IMPORT / RESET -->
+  <dialog id="settingsModal">
+    <h3 style="margin-bottom:12px;">Data Backup &amp; Course Names</h3>
+    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px;">
+      All progress is saved offline in your browser's localStorage.
+    </p>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <button type="button" class="btn" id="toggleCourseNamingModeBtn">Switch All Names: Placeholder ↔ Official Ethiopian MoE Names</button>
+      <button type="button" class="btn btn-primary" id="exportJsonBtn">⬇️ Export Progress (JSON)</button>
+      <label class="btn" style="cursor:pointer;">
+        ⬆️ Import Progress (JSON)
+        <input type="file" id="importJsonInput" accept=".json" class="sr-only" />
+      </label>
+      <button type="button" class="btn btn-danger" id="resetAllBtn">⚠️ Reset All Data</button>
+      <button type="button" class="btn" onclick="document.getElementById('settingsModal').close()">Close</button>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "hamid_mo_exit_exam_v1";
+
+      // 16 Ethiopian MoE BA in Management Exit Exam Blueprint Courses grouped into 4 Themes
+      // Starts named "Course 1" .. "Course 16" with official BA Management titles linked & toggleable
+      const OFFICIAL_COURSES_SEED = [
+        {
+          id: "c1",
+          placeholder: "Course 1",
+          official: "Principles of Management",
+          theme: "Theme 1: Core Management & Organizational Behavior",
+          topics: ["Evolution of Management Thought", "Planning & Decision Making", "Organizing & Departmentalization", "Leading & Motivation Theories", "Controlling & Performance Standards"],
+          concepts: [
+            ["Henri Fayol's 14 Principles", "Unity of command states each subordinate reports to only one superior", "Scalar chain vs gangplank", "Division of work increases specialization", "Esprit de corps promotes team harmony"],
+            ["Mintzberg's Managerial Roles", "Interpersonal roles: Figurehead, Leader, Liaison", "Informational roles: Monitor, Disseminator, Spokesperson", "Decisional roles: Entrepreneur, Disturbance Handler, Resource Allocator, Negotiator", "Technical vs Conceptual skills across management levels"],
+            ["SWOT & SMART Planning", "Strategic vs Tactical vs Operational plans", "Bounded rationality in Herbert Simon's decision model", "Programmed vs Non-programmed decisions", "Management by Objectives (MBO) by Peter Drucker"],
+            ["Span of Control & Delegation", "Tall vs Flat organizational structures", "Authority, Responsibility, and Accountability", "Centralization vs Decentralization determinants", "Matrix structure dual reporting lines"],
+            ["Feedforward, Concurrent & Feedback Control", "Balanced Scorecard four perspectives", "Benchmarking best practices", "Key Performance Indicators (KPIs)", "Management by Exception"]
+          ]
+        },
+        {
+          id: "c2",
+          placeholder: "Course 2",
+          official: "Organizational Behavior",
+          theme: "Theme 1: Core Management & Organizational Behavior",
+          topics: ["Individual Behavior & Personality (Big Five)", "Perception & Attribution Theory", "Motivation Theories (Maslow, Herzberg, Vroom)", "Group Dynamics & Team Development", "Organizational Culture & Change (Lewin)"],
+          concepts: [
+            ["Big Five Personality Traits", "Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism", "Locus of control: Internal vs External", "Emotional Intelligence (Goleman's 5 components)", "Cognitive dissonance theory (Festinger)"],
+            ["Attribution Theory (Kelley)", "Distinctiveness, Consensus, Consistency", "Fundamental attribution error", "Self-serving bias", "Halo effect and stereotyping in appraisal"],
+            ["Herzberg's Two-Factor Theory", "Hygiene factors prevent dissatisfaction (salary, working conditions)", "Motivators drive satisfaction (achievement, recognition)", "Vroom's Expectancy Theory: Expectancy × Instrumentality × Valence", "Adams' Equity Theory and distributive justice"],
+            ["Tuckman's 5 Stages of Group Development", "Forming, Storming, Norming, Performing, Adjourning", "Groupthink symptoms and prevention", "Social loafing in large teams", "Transformational vs Transactional leadership"],
+            ["Lewin's 3-Step Change Model", "Unfreezing, Changing (Moving), Refreezing", "Kotter's 8-Step Change Model", "Schein's layers of organizational culture: Artifacts, Espoused values, Basic assumptions", "Sources of resistance to change"]
+          ]
+        },
+        {
+          id: "c3",
+          placeholder: "Course 3",
+          official: "Human Resource Management",
+          theme: "Theme 1: Core Management & Organizational Behavior",
+          topics: ["HR Planning & Job Analysis", "Recruitment & Selection Process", "Training & Career Development", "Performance Appraisal Methods", "Compensation, Benefits & Ethiopian Labor Law"],
+          concepts: [
+            ["Job Analysis Outputs", "Job Description (tasks, duties, responsibilities)", "Job Specification (KSAs: knowledge, skills, abilities)", "Markov analysis & trend analysis in HR forecasting", "Replacement charts and succession planning"],
+            ["Internal vs External Recruitment", "Reliability vs Validity of selection tests", "Structured vs Unstructured interviews", "Assessment centers and work sample tests", "Realistic Job Previews (RJP) reduce turnover"],
+            ["ADDIE Training Model", "On-the-job vs Off-the-job training methods", "Kirkpatrick's 4 levels of training evaluation", "Onboarding and socialization", "Career pathing and mentoring"],
+            ["360-Degree Feedback Appraisal", "Behaviorally Anchored Rating Scales (BARS)", "Management by Objectives (MBO) appraisal", "Recency bias and central tendency error", "Constructive appraisal feedback interviews"],
+            ["Job Evaluation & Pay Structure", "Internal equity vs External competitiveness", "Piece-rate, commission, and profit-sharing incentives", "Ethiopian Labor Proclamation (Proclamation No. 1156/2019) basic rights", "Collective bargaining and grievance handling"]
+          ]
+        },
+        {
+          id: "c4",
+          placeholder: "Course 4",
+          official: "Leadership and Change Management",
+          theme: "Theme 1: Core Management & Organizational Behavior",
+          topics: ["Trait, Behavioral & Contingency Leadership", "Situational Leadership (Hersey-Blanchard)", "Transformational & Servant Leadership", "Planned vs Emergent Organizational Change", "Conflict Resolution & Negotiation"],
+          concepts: [
+            ["Fiedler's Contingency Model", "Least Preferred Co-worker (LPC) scale", "Leader-member relations, Task structure, Position power", "Ohio State & Michigan behavioral studies", "Blake & Mouton Managerial Grid (9,9 Team Management)"],
+            ["Hersey-Blanchard Situational Leadership", "Telling (S1), Selling (S2), Participating (S3), Delegating (S4)", "Follower readiness/maturity levels", "Path-Goal Theory (House): Directive, Supportive, Participative, Achievement-oriented", "Substitutes for leadership"],
+            ["Bass's Transformational Leadership (4 I's)", "Idealized influence, Inspirational motivation, Intellectual stimulation, Individualized consideration", "Servant leadership (Greenleaf)", "Authentic and ethical leadership", "Charismatic leadership risks"],
+            ["Force Field Analysis (Kurt Lewin)", "Driving forces vs Restraining forces", "ADKAR change model (Awareness, Desire, Knowledge, Ability, Reinforcement)", "Organizational Development (OD) interventions", "Managing change fatigue"],
+            ["Thomas-Kilmann Conflict Modes", "Competing, Collaborating, Compromising, Avoiding, Accommodating", "Distributive vs Integrative bargaining", "BATNA (Best Alternative to a Negotiated Agreement)", "Functional vs Dysfunctional conflict"]
+          ]
+        },
+        {
+          id: "c5",
+          placeholder: "Course 5",
+          official: "Principles of Marketing",
+          theme: "Theme 2: Marketing & Operations Management",
+          topics: ["Marketing Concepts & Environment (PESTEL)", "STP: Segmentation, Targeting & Positioning", "Product & Branding Decisions (PLC)", "Pricing Strategies & Elasticity", "Place (Distribution) & Promotion Mix"],
+          concepts: [
+            ["5 Marketing Management Orientations", "Production, Product, Selling, Marketing, and Societal Marketing concepts", "Microenvironment vs Macroenvironment (PESTEL)", "Customer Lifetime Value (CLV) and Customer Equity", "Marketing myopia (Theodore Levitt)"],
+            ["Bases of Consumer Segmentation", "Geographic, Demographic, Psychographic, Behavioral", "Undifferentiated, Differentiated, Concentrated, and Micromarketing", "Perceptual positioning maps", "Unique Selling Proposition (USP)"],
+            ["Product Life Cycle (PLC) Stages", "Introduction, Growth, Maturity, Decline strategies", "Three levels of product: Core, Actual, Augmented", "Brand equity components (Aaker)", "New product development 8-step process"],
+            ["Cost-Based, Value-Based & Competition-Based Pricing", "Market-skimming vs Market-penetration pricing", "Psychological pricing and price elasticity", "Break-even pricing formula: Fixed Cost / (Price - Variable Cost)", "Promotional and geographical pricing"],
+            ["Marketing Channel Levels", "Intensive, Selective, and Exclusive distribution", "Integrated Marketing Communications (IMC) mix", "Push vs Pull promotional strategies", "Digital marketing and social media engagement"]
+          ]
+        },
+        {
+          id: "c6",
+          placeholder: "Course 6",
+          official: "Marketing Management",
+          theme: "Theme 2: Marketing & Operations Management",
+          topics: ["Marketing Research & MIS", "Consumer & B2B Buying Behavior", "Competitive Advantage & Porter's Strategies", "Services Marketing (7 Ps)", "Marketing Audit & Control"],
+          concepts: [
+            ["Marketing Research Process", "Defining problem, Research plan, Data collection, Analysis, Reporting", "Primary vs Secondary data sources", "Exploratory, Descriptive, and Causal research", "Probability vs Non-probability sampling"],
+            ["Consumer Buying Decision Process", "Need recognition, Information search, Evaluation, Purchase, Post-purchase dissonance", "Cultural, Social, Personal, Psychological factors", "B2B buying center roles: Initiator, Influencer, Decider, Buyer, Gatekeeper", "Straight rebuy, Modified rebuy, New task"],
+            ["Ansoff's Product-Market Expansion Grid", "Market penetration, Market development, Product development, Diversification", "BCG Growth-Share Matrix: Stars, Cash Cows, Question Marks, Dogs", "Customer Relationship Management (CRM)", "Value chain analysis"],
+            ["Services Marketing 7 Ps", "Product, Price, Place, Promotion + People, Process, Physical Evidence", "4 Service Characteristics: Intangibility, Inseparability, Variability, Perishability", "SERVQUAL 5 dimensions (Tangibles, Reliability, Responsiveness, Assurance, Empathy)", "Service recovery paradox"],
+            ["Annual Plan Control & Profitability Control", "Marketing ROI metrics", "Customer churn and retention rate", "Ethical marketing practices", "Global market entry modes"]
+          ]
+        },
+        {
+          id: "c7",
+          placeholder: "Course 7",
+          official: "Operations Management",
+          theme: "Theme 2: Marketing & Operations Management",
+          topics: ["Operations Strategy & Productivity", "Forecasting Demand", "Process Design, Capacity & Layout", "Inventory Management (EOQ, ABC, JIT)", "Total Quality Management (TQM) & Six Sigma"],
+          concepts: [
+            ["Productivity Measurement", "Single-factor vs Multifactor productivity = Output / Input", "Order qualifiers vs Order winners", "Goods vs Services operations differences", "Value-added transformation process"],
+            ["Qualitative vs Quantitative Forecasting", "Moving average and Exponential smoothing", "Mean Absolute Deviation (MAD) and MSE", "Seasonal index and trend projection", "Delphi method for long-term forecasts"],
+            ["Facility Layout Types", "Process layout, Product (assembly line) layout, Fixed-position layout, Cellular layout", "Design capacity vs Effective capacity", "Utilization = Actual Output / Design Capacity; Efficiency = Actual / Effective", "Line balancing and cycle time"],
+            ["Economic Order Quantity (EOQ)", "EOQ = sqrt(2DS / H)", "Reorder Point (ROP) = Daily Demand × Lead Time", "ABC inventory classification (Pareto 80/20 rule)", "Just-In-Time (JIT) and Lean waste reduction (Muda)"],
+            ["Total Quality Management (TQM)", "Deming's PDCA Cycle (Plan-Do-Check-Act)", "Statistical Process Control (SPC) control charts", "Six Sigma DMAIC methodology (3.4 defects per million)", "ISO 9000 quality standards"]
+          ]
+        },
+        {
+          id: "c8",
+          placeholder: "Course 8",
+          official: "Materials & Supply Chain Management",
+          theme: "Theme 2: Marketing & Operations Management",
+          topics: ["Purchasing & Supplier Selection", "Supply Chain Strategy & Bullwhip Effect", "Warehousing & Material Handling", "Logistics & Transportation Modes", "Make-or-Buy & Value Analysis"],
+          concepts: [
+            ["5 Rights of Purchasing", "Right quality, Right quantity, Right time, Right price, Right source", "Request for Proposal (RFP) vs Request for Quotation (RFQ)", "Supplier evaluation criteria", "Centralized vs Decentralized procurement"],
+            ["Bullwhip Effect in Supply Chains", "Causes: order batching, price fluctuations, rationing, forecast updating", "Mitigation: information sharing, VMI (Vendor Managed Inventory)", "Push vs Pull supply chain boundary", "SCOR model (Plan, Source, Make, Deliver, Return)"],
+            ["Warehouse Functions & Layout", "Cross-docking to minimize storage time", "FIFO vs LIFO stock rotation", "Material handling principles", "Safety stock calculation"],
+            ["Transportation Modes Trade-offs", "Road, Rail, Air, Water, Pipeline cost vs speed", "Incoterms (FOB, CIF, EXW) in Ethiopian import/export", "Third-Party Logistics (3PL)", "Reverse logistics and green supply chain"],
+            ["Make-or-Buy Break-Even Analysis", "Total Cost Make = FC_make + VC_make × Q vs Buy = Price × Q", "Value Engineering vs Value Analysis", "Standardization and simplification of materials", "EOQ with quantity discounts"]
+          ]
+        },
+        {
+          id: "c9",
+          placeholder: "Course 9",
+          official: "Financial Management",
+          theme: "Theme 3: Finance, Accounting & Quantitative Analysis",
+          topics: ["Time Value of Money (PV, FV, Annuities)", "Financial Statement & Ratio Analysis", "Capital Budgeting (NPV, IRR, Payback)", "Cost of Capital (WACC) & Capital Structure", "Working Capital Management"],
+          concepts: [
+            ["Time Value of Money", "Future Value FV = PV(1 + r)^n; Present Value PV = FV / (1 + r)^n", "Ordinary annuity vs Annuity due", "Effective Annual Rate (EAR) vs Nominal APR", "Perpetuity valuation PV = C / r"],
+            ["Financial Ratio Categories", "Liquidity ratios: Current ratio, Quick (Acid-test) ratio", "Activity ratios: Inventory turnover, Receivables turnover", "Leverage ratios: Debt-to-Equity, Times Interest Earned", "Profitability: ROE, ROA, Net Profit Margin, DuPont identity"],
+            ["Capital Budgeting Decision Rules", "Net Present Value (NPV > 0 accept)", "Internal Rate of Return (IRR > WACC accept)", "Payback period vs Discounted payback period", "Profitability Index (PI = PV of inflows / Initial Outlay)"],
+            ["Weighted Average Cost of Capital (WACC)", "WACC = (E/V × Re) + (D/V × Rd × (1 - Tc))", "CAPM: Re = Rf + β(Rm - Rf)", "Modigliani-Miller capital structure propositions", "Operating leverage vs Financial leverage"],
+            ["Cash Conversion Cycle (CCC)", "CCC = Inventory Conversion Period + Receivables Collection Period - Payables Deferral Period", "Aggressive vs Conservative working capital policy", "Baumol and Miller-Orr cash models", "Credit policy 5 Cs of Credit"]
+          ]
+        },
+        {
+          id: "c10",
+          placeholder: "Course 10",
+          official: "Financial & Cost Accounting",
+          theme: "Theme 3: Finance, Accounting & Quantitative Analysis",
+          topics: ["Accounting Cycle & Financial Statements", "Cost Classification & Cost-Volume-Profit (CVP)", "Job-Order & Process Costing", "Master Budget & Flexible Budgeting", "Standard Costing & Variance Analysis"],
+          concepts: [
+            ["Accounting Equation & Statements", "Assets = Liabilities + Owner's Equity", "Income Statement, Balance Sheet, Cash Flow Statement (Operating, Investing, Financing)", "Accrual basis vs Cash basis accounting", "Depreciation methods: Straight-line, Double-declining balance"],
+            ["Cost-Volume-Profit (CVP) Analysis", "Contribution Margin = Sales - Variable Costs", "Break-even Units = Fixed Costs / Unit Contribution Margin", "Margin of Safety = Actual Sales - Break-even Sales", "Operating leverage = Contribution Margin / Net Operating Income"],
+            ["Product vs Period Costs", "Direct Materials, Direct Labor, Manufacturing Overhead", "Job-order costing vs Process costing", "Equivalent units of production (Weighted Average & FIFO)", "Activity-Based Costing (ABC) cost drivers"],
+            ["Master Budget Components", "Sales budget drives Production, Direct Materials, and Cash budgets", "Static budget vs Flexible budget", "Zero-Based Budgeting (ZBB)", "Participative budgeting advantages"],
+            ["Standard Cost Variance Analysis", "Direct Material Price & Quantity variances", "Direct Labor Rate & Efficiency variances", "Favorable vs Unfavorable variances", "Responsibility accounting centers: Cost, Profit, Investment centers"]
+          ]
+        },
+        {
+          id: "c11",
+          placeholder: "Course 11",
+          official: "Business Statistics",
+          theme: "Theme 3: Finance, Accounting & Quantitative Analysis",
+          topics: ["Descriptive Statistics & Dispersion", "Probability Rules & Distributions", "Sampling & Central Limit Theorem", "Hypothesis Testing (z, t, Chi-Square)", "Correlation & Simple Linear Regression"],
+          concepts: [
+            ["Measures of Central Tendency & Dispersion", "Mean, Median, Mode for skewed distributions", "Variance, Standard Deviation, Coefficient of Variation (CV = SD / Mean)", "Interquartile Range (IQR) and boxplots", "Empirical rule (68-95-99.7%) for normal distribution"],
+            ["Probability Distributions", "Binomial distribution conditions (fixed trials, independent, two outcomes)", "Poisson distribution for rare events over time/space", "Standard Normal (Z) distribution", "Bayes' Theorem for conditional probability"],
+            ["Central Limit Theorem (CLT)", "Sampling distribution of sample mean approaches normal as n ≥ 30", "Standard Error = σ / sqrt(n)", "Confidence interval formula: x̄ ± z*(σ/√n)", "Type I error (α) vs Type II error (β)"],
+            ["Hypothesis Testing Steps", "Null (H0) vs Alternative (H1) hypothesis", "p-value decision rule: reject H0 if p ≤ α", "One-sample and two-sample t-tests", "Chi-square test of independence & ANOVA F-test"],
+            ["Correlation & Regression", "Pearson correlation coefficient r ranges from -1 to +1", "Coefficient of Determination R² = proportion of variance explained", "Least squares regression line: ŷ = a + bx", "Correlation does not imply causation"]
+          ]
+        },
+        {
+          id: "c12",
+          placeholder: "Course 12",
+          official: "Quantitative Methods / Operations Research",
+          theme: "Theme 3: Finance, Accounting & Quantitative Analysis",
+          topics: ["Linear Programming (Graphical & Simplex)", "Transportation & Assignment Models", "Decision Theory (Maximax, Maximin, EMV)", "Project Scheduling (PERT / CPM)", "Queuing Theory & Simulation"],
+          concepts: [
+            ["Linear Programming Formulation", "Objective function (Maximize profit or Minimize cost), Decision variables, Constraints, Non-negativity", "Corner point theorem in graphical method", "Slack vs Surplus variables in Simplex", "Shadow price and sensitivity analysis"],
+            ["Transportation & Assignment Problems", "Northwest Corner, Least Cost, Vogel's Approximation Method (VAM)", "MODI / Stepping-Stone optimality test", "Balanced vs Unbalanced transportation problems", "Hungarian Method for Assignment problems"],
+            ["Decision Making Under Uncertainty & Risk", "Maximax (optimistic), Maximin (pessimistic), Minimax Regret, Hurwicz, Laplace", "Expected Monetary Value (EMV)", "Expected Value of Perfect Information (EVPI = EVwPI - Max EMV)", "Decision trees rollback procedure"],
+            ["PERT and CPM Network Analysis", "Critical path = longest path with zero slack", "PERT expected time: te = (a + 4m + b) / 6", "PERT variance: ((b - a) / 6)²", "Project crashing cost-time trade-off"],
+            ["Queuing Theory (Waiting Lines)", "Kendall's notation (M/M/1): arrival rate λ, service rate μ", "Utilization factor ρ = λ / μ (requires μ > λ)", "Little's Law: L = λW", "Monte Carlo simulation steps"]
+          ]
+        },
+        {
+          id: "c13",
+          placeholder: "Course 13",
+          official: "Strategic Management",
+          theme: "Theme 4: Strategy, Entrepreneurship & Business Law",
+          topics: ["Vision, Mission & External Analysis (PESTEL, 5 Forces)", "Internal Analysis (VRIO & Value Chain)", "Business-Level Strategies (Porter's Generic)", "Corporate-Level & International Strategies", "Strategy Implementation & Evaluation"],
+          concepts: [
+            ["Porter's Five Forces Model", "Threat of new entrants, Bargaining power of buyers, Bargaining power of suppliers, Threat of substitutes, Competitive rivalry", "PESTEL macro-environmental scanning", "Vision vs Mission statement components", "External Factor Evaluation (EFE) matrix"],
+            ["Resource-Based View & VRIO Framework", "Valuable, Rare, Inimitable, Organized to capture value", "Tangible vs Intangible resources & Core competencies", "Porter's Value Chain: Primary vs Support activities", "Internal Factor Evaluation (IFE) matrix"],
+            ["Porter's Generic Business Strategies", "Cost Leadership, Differentiation, Focused Cost Leadership, Focused Differentiation", "Stuck in the middle risk", "Blue Ocean Strategy (Value Innovation)", "First-mover advantages vs disadvantages"],
+            ["Corporate-Level Growth Strategies", "Vertical integration (Forward & Backward), Horizontal integration", "Related vs Unrelated diversification", "Strategic alliances, Joint ventures, Mergers & Acquisitions", "Retrenchment, Turnaround, and Divestiture"],
+            ["Strategy Execution & Governance", "Structure follows strategy (Alfred Chandler)", "McKinsey 7-S Framework", "Balanced Scorecard strategic alignment", "Corporate governance and agency theory"]
+          ]
+        },
+        {
+          id: "c14",
+          placeholder: "Course 14",
+          official: "Entrepreneurship & Small Business Management",
+          theme: "Theme 4: Strategy, Entrepreneurship & Business Law",
+          topics: ["Entrepreneurial Mindset & Opportunity Recognition", "Feasibility Analysis & Business Model Canvas", "Writing an Effective Business Plan", "Financing New Ventures & Valuation", "Managing Small Business Growth & Risk"],
+          concepts: [
+            ["Entrepreneurship Fundamentals", "Schumpeter's Creative Destruction", "Opportunity recognition vs Idea generation", "Intrapreneurship (corporate entrepreneurship)", "Traits and myths of entrepreneurs"],
+            ["Four-Part Feasibility Analysis", "Product/Service, Industry/Target Market, Organizational, and Financial feasibility", "Business Model Canvas 9 building blocks", "Lean Startup: Build-Measure-Learn & Minimum Viable Product (MVP)", "Value proposition design"],
+            ["Business Plan Structure", "Executive Summary (written last, read first), Market Analysis, Operations, Management Team, Financial Plan", "Pro forma financial statements", "Elevator pitch essentials", "Common reasons startups fail"],
+            ["Startup Financing Sources", "Bootstrapping, Angel investors, Venture Capital, Crowdfunding, Microfinance", "Debt vs Equity financing trade-offs", "Seed, Series A, B, C funding rounds", "Break-even and burn rate"],
+            ["Intellectual Property Protection", "Patents, Trademarks, Copyrights, Trade Secrets", "Franchising pros and cons for franchisee/franchisor", "Family business succession challenges", "Exit strategies: IPO, Acquisition, Harvest"]
+          ]
+        },
+        {
+          id: "c15",
+          placeholder: "Course 15",
+          official: "Business Research Methods",
+          theme: "Theme 4: Strategy, Entrepreneurship & Business Law",
+          topics: ["Research Problem, Objectives & Literature Review", "Research Designs (Exploratory, Descriptive, Explanatory)", "Measurement Scales, Reliability & Validity", "Sampling Techniques & Sample Size", "Data Analysis, Ethics & Report Writing"],
+          concepts: [
+            ["Research Process & Variables", "Independent, Dependent, Mediating, and Moderating variables", "Problem statement and research questions", "Conceptual framework vs Theoretical framework", "Deductive vs Inductive reasoning"],
+            ["Research Designs", "Cross-sectional vs Longitudinal designs", "Qualitative, Quantitative, and Mixed-Methods research", "Experimental vs Survey research", "Case study and ethnographic designs"],
+            ["Four Levels of Measurement Scales", "Nominal, Ordinal, Interval, Ratio (NOIR)", "Cronbach's Alpha (≥ 0.70) for internal consistency reliability", "Construct, Content, and Criterion validity", "Likert scale questionnaire design"],
+            ["Probability vs Non-Probability Sampling", "Probability: Simple random, Stratified, Systematic, Cluster", "Non-probability: Convenience, Purposive, Snowball, Quota", "Sampling error vs Non-sampling error", "Yamane's formula for sample size determination"],
+            ["Research Ethics & Reporting", "Informed consent, confidentiality, avoiding plagiarism and data fabrication", "APA citation style rules", "Descriptive vs Inferential data presentation", "Structure of a thesis/research report"]
+          ]
+        },
+        {
+          id: "c16",
+          placeholder: "Course 16",
+          official: "Business Law & Management Information Systems",
+          theme: "Theme 4: Strategy, Entrepreneurship & Business Law",
+          topics: ["Law of Contracts & Agency", "Business Organizations (Ethiopian Commercial Code)", "Negotiable Instruments & Bankruptcy", "Information Systems & Database Concepts", "Enterprise Systems (ERP, CRM) & Cybersecurity"],
+          concepts: [
+            ["Essential Elements of a Valid Contract", "Offer, Acceptance, Consideration, Capacity, Lawful Object", "Void vs Voidable contracts", "Remedies for breach of contract: Damages, Specific performance", "Law of Agency: Principal-Agent duties"],
+            ["Ethiopian Commercial Code Business Forms", "Sole Proprietorship, General Partnership, Limited Partnership, Share Company (S.C.), Private Limited Company (PLC)", "Memorandum and Articles of Association", "Limited liability vs Unlimited liability", "Board of Directors governance"],
+            ["Negotiable Instruments", "Bills of Exchange, Promissory Notes, Cheques", "Endorsement types (Blank, Special, Restrictive)", "Holder in Due Course rights", "Bankruptcy vs Liquidation"],
+            ["MIS & Data Hierarchy", "Data → Information → Knowledge → Wisdom", "TPS (Transaction Processing), MIS, DSS (Decision Support), ESS (Executive Support)", "Relational Database Management Systems (RDBMS), Primary & Foreign Keys", "Cloud computing models: IaaS, PaaS, SaaS"],
+            ["Enterprise Systems & Security", "ERP (Enterprise Resource Planning) integration", "CRM and SCM software", "CIA Triad: Confidentiality, Integrity, Availability", "Phishing, ransomware, encryption, and ethical IT governance"]
+          ]
+        }
+      ];
+
+      // Generate 100 rich, varied, non-repeating MCQs per course (1,600 total) deterministically from syllabus concepts
+      function generateCourseQuestions(course) {
+        const questions = [];
+        const templates = [
+          (cName, topic, fact, distractor1, distractor2, distractor3) => ({
+            q: `In ${cName} (${topic}), which principle or concept is most accurate?`,
+            opts: [fact, distractor1, distractor2, distractor3],
+            ans: 0,
+            exp: `Correct! In ${topic}, "${fact}" is a core tested principle for the Ethiopian BA Management Exit Exam.`
+          }),
+          (cName, topic, fact, distractor1, distractor2, distractor3) => ({
+            q: `A manager applying ${topic} in an Ethiopian enterprise faces a strategic decision. Which statement best guides their action?`,
+            opts: [distractor1, fact, distractor2, distractor3],
+            ans: 1,
+            exp: `The valid management rule under ${topic} is: ${fact}.`
+          }),
+          (cName, topic, fact, distractor1, distractor2, distractor3) => ({
+            q: `Which of the following is a foundational rule studied under "${topic}" in ${cName}?`,
+            opts: [distractor1, distractor2, fact, distractor3],
+            ans: 2,
+            exp: `Under ${topic}, examiners frequently test that ${fact}.`
+          }),
+          (cName, topic, fact, distractor1, distractor2, distractor3) => ({
+            q: `When evaluating exam scenarios on ${topic}, identifying the right framework is critical. Which statement holds true?`,
+            opts: [distractor1, distractor2, distractor3, fact],
+            ans: 3,
+            exp: `Key takeaway for ${cName}: ${fact}.`
+          })
+        ];
+
+        // Collect all 25 core facts across the 5 topics of the course
+        const allFacts = [];
+        course.concepts.forEach((group, tIdx) => {
+          group.forEach((fact) => {
+            allFacts.push({ topic: course.topics[tIdx], fact });
+          });
+        });
+
+        // Cross-course distractors for realistic academic rigor
+        const genericDistractors = [
+          "Eliminating all formal delegation to centralize every operational decision at top management",
+          "Ignoring external environmental scanning because internal efficiency guarantees market monopoly",
+          "Treating fixed costs as purely variable per unit regardless of relevant production range",
+          "Using convenience sampling when strict statistical generalizability to the entire population is required",
+          "Prioritizing short-term sales volume while disregarding customer retention and ethical compliance",
+          "Assuming correlation between two variables automatically proves direct causal influence",
+          "Applying a single rigid leadership style regardless of follower readiness or task structure",
+          "Accepting capital projects whose Net Present Value is negative when IRR falls below WACC"
+        ];
+
+        for (let i = 0; i < 100; i++) {
+          const item = allFacts[i % allFacts.length];
+          const next1 = allFacts[(i + 7) % allFacts.length];
+          const next2 = allFacts[(i + 13) % allFacts.length];
+          const d1 = `Misapplication of ${next1.topic}: assuming ${next1.fact.split(":")[0]} replaces all other controls`;
+          const d2 = genericDistractors[i % genericDistractors.length];
+          const d3 = `Confusing ${item.topic} with ${next2.topic} by omitting quantitative verification`;
+
+          const tpl = templates[i % templates.length];
+          const built = tpl(course.official, item.topic, item.fact, d1, d2, d3);
+          questions.push({
+            num: i + 1,
+            topic: item.topic,
+            question: built.q,
+            options: built.opts,
+            answerIndex: built.ans,
+            explanation: built.exp
+          });
+        }
+        return questions;
+      }
+
+      // Build Question Cache in memory (16 * 100 = 1,600 interactive Q&A items)
+      const QUESTION_BANK = {};
+      OFFICIAL_COURSES_SEED.forEach((c) => {
+        QUESTION_BANK[c.id] = generateCourseQuestions(c);
+      });
+
+      function getDefaultExamDate() {
+        const d = new Date();
+        d.setDate(d.getDate() + 60); // Exact 60 days left as requested
+        return d.toISOString().split("T")[0];
+      }
+
+      function createInitialState() {
+        return {
+          theme: "light",
+          useOfficialNames: false, // Starts with "Course 1" to "Course 16" per prompt, 1-click toggle to Official Names
+          examDate: getDefaultExamDate(),
+          dailyGoalMinutes: 120,
+          courses: OFFICIAL_COURSES_SEED.map((c) => ({
+            id: c.id,
+            name: c.placeholder,
+            officialName: c.official,
+            theme: c.theme,
+            status: "Not started",
+            confidence: 2,
+            topics: c.topics.map((t, idx) => ({
+              id: `${c.id}_t${idx}`,
+              title: t,
+              done: false
+            }))
+          })),
+          studyLogs: [],
+          practiceScores: [],
+          quizStats: { answered: 0, correct: 0 }
+        };
+      }
+
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createInitialState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.courses)) return createInitialState();
+          return parsed;
+        } catch (e) {
+          return createInitialState();
+        }
+      }
+
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      function getDisplayName(course) {
+        if (state.useOfficialNames && course.officialName) {
+          return `${course.officialName}`;
+        }
+        return course.name;
+      }
+
+      function getCourseAvgScore(courseId) {
+        const list = state.practiceScores.filter((s) => s.courseId === courseId);
+        if (!list.length) return null;
+        const sum = list.reduce((acc, s) => acc + Number(s.percent), 0);
+        return Math.round(sum / list.length);
+      }
+
+      function isCourseWeak(courseId) {
+        const avg = getCourseAvgScore(courseId);
+        return avg !== null && avg < 50;
+      }
+
+      function getDaysLeft() {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const target = new Date(state.examDate + "T00:00:00");
+        const diff = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+        return Math.max(0, diff);
+      }
+
+      function getTodayISO() {
+        return new Date().toISOString().split("T")[0];
+      }
+
+      function calculateStreak() {
+        if (!state.studyLogs.length) return 0;
+        const dates = new Set(state.studyLogs.map((l) => l.date));
+        let streak = 0;
+        const cursor = new Date();
+        cursor.setHours(0, 0, 0, 0);
+
+        // Check today or yesterday to maintain active streak
+        const todayStr = cursor.toISOString().split("T")[0];
+        if (!dates.has(todayStr)) {
+          cursor.setDate(cursor.getDate() - 1);
+        }
+
+        while (true) {
+          const iso = cursor.toISOString().split("T")[0];
+          if (dates.has(iso)) {
+            streak++;
+            cursor.setDate(cursor.getDate() - 1);
+          } else {
+            break;
+          }
+        }
+        return streak;
+      }
+
+      // THEME
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+      }
+
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        state.theme = state.theme === "light" ? "dark" : "light";
+        applyTheme();
+        saveState();
+      });
+
+      // NAVIGATION
+      const navButtons = document.querySelectorAll(".nav-item");
+      const views = document.querySelectorAll(".view");
+
+      navButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.target;
+          navButtons.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+          views.forEach((v) => v.classList.toggle("active", v.id === targetId));
+          renderAll();
+        });
+      });
+
+      // POPULATE SELECT DROPDOWNS
+      function populateCourseSelects() {
+        const selects = [
+          document.getElementById("pomoCourseSelect"),
+          document.getElementById("logCourse"),
+          document.getElementById("scoreCourse"),
+          document.getElementById("quizCourseSelect")
+        ];
+
+        selects.forEach((sel) => {
+          if (!sel) return;
+          const prev = sel.value;
+          sel.innerHTML = "";
+          state.courses.forEach((c) => {
+            const opt = document.createElement("option");
+            opt.value = c.id;
+            const sub = !state.useOfficialNames && c.officialName ? ` (${c.officialName})` : "";
+            opt.textContent = `${getDisplayName(c)}${sub}`;
+            sel.appendChild(opt);
+          });
+          if (prev && state.courses.some((c) => c.id === prev)) {
+            sel.value = prev;
+          }
+        });
+
+        // Trend filter
+        const trendSel = document.getElementById("trendCourseFilter");
+        const prevTrend = trendSel.value;
+        trendSel.innerHTML = `<option value="ALL">All Courses</option>`;
+        state.courses.forEach((c) => {
+          const opt = document.createElement("option");
+          opt.value = c.id;
+          opt.textContent = getDisplayName(c);
+          trendSel.appendChild(opt);
+        });
+        if (prevTrend) trendSel.value = prevTrend;
+
+        // Theme filter
+        const themeSel = document.getElementById("filterTheme");
+        const prevTheme = themeSel.value;
+        const themes = [...new Set(state.courses.map((c) => c.theme))];
+        themeSel.innerHTML = `<option value="ALL">All Themes</option>`;
+        themes.forEach((t) => {
+          const opt = document.createElement("option");
+          opt.value = t;
+          opt.textContent = t;
+          themeSel.appendChild(opt);
+        });
+        if (prevTheme && (prevTheme === "ALL" || themes.includes(prevTheme))) {
+          themeSel.value = prevTheme;
+        }
+      }
+
+      // 1. RENDER DASHBOARD
+      function renderDashboard() {
+        const totalTopics = state.courses.reduce((s, c) => s + c.topics.length, 0);
+        const doneTopics = state.courses.reduce((s, c) => s + c.topics.filter((t) => t.done).length, 0);
+        const pct = totalTopics ? Math.round((doneTopics / totalTopics) * 100) : 0;
+
+        document.getElementById("overallPct").textContent = `${pct}%`;
+        const circumference = 2 * Math.PI * 50;
+        const offset = circumference - (pct / 100) * circumference;
+        document.getElementById("progressRing").style.strokeDashoffset = offset.toFixed(2);
+
+        document.getElementById("examDateLabel").textContent = state.examDate;
+        document.getElementById("daysLeftVal").textContent = getDaysLeft();
+
+        const todayMins = state.studyLogs
+          .filter((l) => l.date === getTodayISO())
+          .reduce((s, l) => s + Number(l.minutes), 0);
+        document.getElementById("todayGoalVal").textContent = `${todayMins}/${state.dailyGoalMinutes}m`;
+        document.getElementById("streakVal").textContent = `${calculateStreak()}🔥`;
+
+        renderPlanner();
+      }
+
+      // 5. SMART DAILY PLANNER
+      function renderPlanner() {
+        const container = document.getElementById("plannerList");
+        const daysLeft = Math.max(1, getDaysLeft());
+
+        // Score priority: Weak (<50%) = +100, Not started = +60, Studying = +30, Low confidence = +(6 - conf)*5
+        const ranked = state.courses
+          .filter((c) => c.status !== "Mastered")
+          .map((c) => {
+            let priority = (6 - c.confidence) * 5;
+            const reasons = [];
+            if (isCourseWeak(c.id)) {
+              priority += 100;
+              reasons.push(`Weak (${getCourseAvgScore(c.id)}% avg)`);
+            }
+            if (c.status === "Not started") {
+              priority += 60;
+              reasons.push("Not started");
+            } else if (c.status === "Studying") {
+              priority += 30;
+              reasons.push("In progress");
+            }
+            if (!reasons.length) reasons.push(`Confidence ${c.confidence}/5`);
+            return { course: c, priority, reason: reasons.join(" • ") };
+          })
+          .sort((a, b) => b.priority - a.priority);
+
+        const dailySlots = ranked.slice(0, 3);
+        if (!dailySlots.length) {
+          container.innerHTML = `<p style="color:var(--success); font-weight:700;">All courses mastered! Focus on full 100-question mock simulations.</p>`;
+          return;
+        }
+
+        const minsPerSlot = Math.max(25, Math.round(state.dailyGoalMinutes / dailySlots.length));
+        const paceNote = `<div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:8px;">
+          Pace: <strong>${ranked.length}</strong> remaining courses over <strong>${daysLeft}</strong> days (~${Math.max(1, Math.ceil((ranked.length / daysLeft) * 7))} courses/week).
+        </div>`;
+
+        container.innerHTML =
+          paceNote +
+          dailySlots
+            .map((item) => {
+              const nextTopic = item.course.topics.find((t) => !t.done);
+              return `
+              <div class="list-row">
+                <div>
+                  <strong>${escapeHtml(getDisplayName(item.course))}</strong>
+                  ${!state.useOfficialNames && item.course.officialName ? `<span style="font-size:0.8rem; color:var(--text-muted);"> (${escapeHtml(item.course.officialName)})</span>` : ""}
+                  <div style="font-size:0.8rem; color:var(--text-muted);">
+                    ${escapeHtml(item.reason)} • Next: ${escapeHtml(nextTopic ? nextTopic.title : "100-Q Practice Drill")}
+                  </div>
+                </div>
+                <span class="badge badge-status">${minsPerSlot} min</span>
+              </div>`;
+            })
+            .join("");
+      }
+
+      document.getElementById("refreshPlanBtn").addEventListener("click", renderPlanner);
+
+      // 2. RENDER COURSES
+      function renderCourses() {
+        const container = document.getElementById("coursesContainer");
+        const themeFilter = document.getElementById("filterTheme").value;
+        const statusFilter = document.getElementById("filterStatus").value;
+
+        const filtered = state.courses.filter((c) => {
+          if (themeFilter !== "ALL" && c.theme !== themeFilter) return false;
+          if (statusFilter === "WEAK") return isCourseWeak(c.id);
+          if (statusFilter !== "ALL" && c.status !== statusFilter) return false;
+          return true;
+        });
+
+        if (!filtered.length) {
+          container.innerHTML = `<div class="card"><p>No courses match the current filter.</p></div>`;
+          return;
+        }
+
+        const grouped = {};
+        filtered.forEach((c) => {
+          if (!grouped[c.theme]) grouped[c.theme] = [];
+          grouped[c.theme].push(c);
+        });
+
+        let html = "";
+        Object.keys(grouped).forEach((theme) => {
+          html += `<h3 class="theme-header">${escapeHtml(theme)}</h3>`;
+          grouped[theme].forEach((c) => {
+            const doneCount = c.topics.filter((t) => t.done).length;
+            const totalCount = c.topics.length;
+            const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
+            const avg = getCourseAvgScore(c.id);
+            const weak = isCourseWeak(c.id);
+
+            html += `
+              <article class="course-card" data-course-id="${c.id}">
+                <div class="course-head">
+                  <div>
+                    <div class="course-title">${escapeHtml(getDisplayName(c))}</div>
+                    ${!state.useOfficialNames && c.officialName ? `<div class="course-sub">${escapeHtml(c.officialName)}</div>` : ""}
+                  </div>
+                  <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                    ${weak ? `<span class="badge badge-weak">Weak (${avg}%)</span>` : avg !== null ? `<span class="badge badge-status">Avg ${avg}%</span>` : ""}
+                    <button type="button" class="btn btn-sm edit-course-btn" data-id="${c.id}" aria-label="Edit ${escapeHtml(getDisplayName(c))}">Edit</button>
+                  </div>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:4px;">
+                  <span>Checklist: ${doneCount}/${totalCount} topics</span>
+                  <strong>${pct}%</strong>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-fill" style="width:${pct}%"></div>
+                </div>
+
+                <div class="course-controls">
+                  <div>
+                    <label for="status_${c.id}">Status</label>
+                    <select id="status_${c.id}" class="course-status-sel" data-id="${c.id}">
+                      ${["Not started", "Studying", "Revised", "Mastered"]
+                        .map((st) => `<option value="${st}" ${c.status === st ? "selected" : ""}>${st}</option>`)
+                        .join("")}
+                    </select>
+                  </div>
+                  <div>
+                    <label for="conf_${c.id}">Confidence (1–5)</label>
+                    <select id="conf_${c.id}" class="course-conf-sel" data-id="${c.id}">
+                      ${[1, 2, 3, 4, 5]
+                        .map((n) => `<option value="${n}" ${Number(c.confidence) === n ? "selected" : ""}>${n} / 5</option>`)
+                        .join("")}
+                    </select>
+                  </div>
+                </div>
+
+                <details>
+                  <summary style="cursor:pointer; font-weight:600; font-size:0.88rem; padding:6px 0;">
+                    Syllabus Checklist &amp; Quick Q&amp;A (100 Qs)
+                  </summary>
+                  <ul class="topic-list">
+                    ${c.topics
+                      .map(
+                        (t) => `
+                      <li class="topic-item">
+                        <input type="checkbox" id="${t.id}" class="topic-chk" data-cid="${c.id}" data-tid="${t.id}" ${t.done ? "checked" : ""} />
+                        <label for="${t.id}" style="color:var(--text); font-weight:500; cursor:pointer;">${escapeHtml(t.title)}</label>
+                      </li>`
+                      )
+                      .join("")}
+                  </ul>
+                  <button type="button" class="btn btn-sm practice-course-btn" data-id="${c.id}" style="margin-top:8px; width:100%;">
+                    Practice 100 Q&amp;A for ${escapeHtml(getDisplayName(c))} →
+                  </button>
+                </details>
+              </article>`;
+          });
+        });
+
+        container.innerHTML = html;
+
+        // Bind events
+        container.querySelectorAll(".topic-chk").forEach((chk) => {
+          chk.addEventListener("change", (e) => {
+            const c = state.courses.find((x) => x.id === e.target.dataset.cid);
+            const t = c.topics.find((x) => x.id === e.target.dataset.tid);
+            t.done = e.target.checked;
+            if (t.done && c.status === "Not started") c.status = "Studying";
+            if (c.topics.every((x) => x.done)) c.status = "Mastered";
+            saveState();
+            renderAll();
+          });
+        });
+
+        container.querySelectorAll(".course-status-sel").forEach((sel) => {
+          sel.addEventListener("change", (e) => {
+            const c = state.courses.find((x) => x.id === e.target.dataset.id);
+            c.status = e.target.value;
+            saveState();
+            renderAll();
+          });
+        });
+
+        container.querySelectorAll(".course-conf-sel").forEach((sel) => {
+          sel.addEventListener("change", (e) => {
+            const c = state.courses.find((x) => x.id === e.target.dataset.id);
+            c.confidence = Number(e.target.value);
+            saveState();
+            renderAll();
+          });
+        });
+
+        container.querySelectorAll(".edit-course-btn").forEach((btn) => {
+          btn.addEventListener("click", () => openCourseModal(btn.dataset.id));
+        });
+
+        container.querySelectorAll(".practice-course-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.getElementById("quizCourseSelect").value = btn.dataset.id;
+            quizState.qIndex = 0;
+            quizState.selectedOpt = null;
+            document.getElementById("tab-quiz").click();
+          });
+        });
+      }
+
+      document.getElementById("filterTheme").addEventListener("change", renderCourses);
+      document.getElementById("filterStatus").addEventListener("change", renderCourses);
+
+      // Toggle Official MoE Names vs Course 1..16
+      function toggleOfficialNames() {
+        state.useOfficialNames = !state.useOfficialNames;
+        saveState();
+        renderAll();
+      }
+      document.getElementById("loadOfficialNamesBtn").addEventListener("click", toggleOfficialNames);
+      document.getElementById("toggleCourseNamingModeBtn").addEventListener("click", toggleOfficialNames);
+
+      // ADD / EDIT COURSE MODAL
+      const courseModal = document.getElementById("courseModal");
+      function openCourseModal(courseId = null) {
+        const delBtn = document.getElementById("deleteCourseBtn");
+        if (courseId) {
+          const c = state.courses.find((x) => x.id === courseId);
+          document.getElementById("courseModalTitle").textContent = "Edit Course";
+          document.getElementById("editCourseId").value = c.id;
+          document.getElementById("editCourseName").value = c.name;
+          document.getElementById("editCourseOfficial").value = c.officialName || "";
+          document.getElementById("editCourseTheme").value = c.theme;
+          document.getElementById("editCourseTopics").value = c.topics.map((t) => t.title).join("\n");
+          delBtn.style.display = "inline-flex";
+        } else {
+          document.getElementById("courseModalTitle").textContent = "Add New Course";
+          document.getElementById("editCourseId").value = "";
+          document.getElementById("editCourseName").value = `Course ${state.courses.length + 1}`;
+          document.getElementById("editCourseOfficial").value = "";
+          document.getElementById("editCourseTheme").value = "Theme 1: Core Management & Organizational Behavior";
+          document.getElementById("editCourseTopics").value = "Unit 1: Core Concepts\nUnit 2: Applications\nUnit 3: Case Analysis";
+          delBtn.style.display = "none";
+        }
+        courseModal.showModal();
+      }
+
+      document.getElementById("addCourseBtn").addEventListener("click", () => openCourseModal(null));
+
+      document.getElementById("courseForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const id = document.getElementById("editCourseId").value;
+        const name = document.getElementById("editCourseName").value.trim();
+        const officialName = document.getElementById("editCourseOfficial").value.trim();
+        const theme = document.getElementById("editCourseTheme").value.trim();
+        const rawTopics = document
+          .getElementById("editCourseTopics")
+          .value.split("\n")
+          .map((s) => s.trim())
+          .filter(Boolean);
+
+        if (id) {
+          const c = state.courses.find((x) => x.id === id);
+          c.name = name;
+          c.officialName = officialName;
+          c.theme = theme;
+          const oldMap = new Map(c.topics.map((t) => [t.title, t.done]));
+          c.topics = rawTopics.map((title, idx) => ({
+            id: `${c.id}_t${idx}_${Date.now()}`,
+            title,
+            done: oldMap.get(title) || false
+          }));
+        } else {
+          const newId = "c_" + Date.now();
+          state.courses.push({
+            id: newId,
+            name,
+            officialName,
+            theme,
+            status: "Not started",
+            confidence: 2,
+            topics: rawTopics.map((title, idx) => ({
+              id: `${newId}_t${idx}`,
+              title,
+              done: false
+            }))
+          });
+        }
+        saveState();
+        courseModal.close();
+        renderAll();
+      });
+
+      document.getElementById("deleteCourseBtn").addEventListener("click", () => {
+        const id = document.getElementById("editCourseId").value;
+        if (!id) return;
+        if (confirm("Delete this course and its checklist?")) {
+          state.courses = state.courses.filter((c) => c.id !== id);
+          saveState();
+          courseModal.close();
+          renderAll();
+        }
+      });
+
+      // 3. INTERACTIVE Q&A (100 QUESTIONS PER COURSE)
+      const quizState = {
+        qIndex: 0,
+        selectedOpt: null,
+        sessionAnswered: 0,
+        sessionCorrect: 0
+      };
+
+      function getQuestionsForCourse(courseId) {
+        if (QUESTION_BANK[courseId]) return QUESTION_BANK[courseId];
+        // Custom user-added courses also dynamically receive 100 generated questions from their topics
+        const customCourse = state.courses.find((c) => c.id === courseId);
+        if (!customCourse) return QUESTION_BANK["c1"];
+        const synth = {
+          official: customCourse.officialName || customCourse.name,
+          topics: customCourse.topics.length ? customCourse.topics.map((t) => t.title) : ["Core Concepts", "Applications", "Strategy", "Analysis", "Evaluation"],
+          concepts: Array.from({ length: 5 }, (_, i) =>
+            Array.from({ length: 5 }, (__, j) => `${customCourse.name} Principle ${i * 5 + j + 1}: Core analytical framework and managerial application`)
+          )
+        };
+        QUESTION_BANK[courseId] = generateCourseQuestions(synth);
+        return QUESTION_BANK[courseId];
+      }
+
+      function renderQuiz() {
+        const sel = document.getElementById("quizCourseSelect");
+        const courseId = sel.value || state.courses[0]?.id;
+        if (!courseId) return;
+        const list = getQuestionsForCourse(courseId);
+        const q = list[quizState.qIndex] || list[0];
+
+        document.getElementById("quizQuestionJump").value = quizState.qIndex + 1;
+        document.getElementById("quizScoreBadge").textContent = `Session: ${quizState.sessionCorrect}/${quizState.sessionAnswered}`;
+
+        const card = document.getElementById("quizCard");
+        const letters = ["A", "B", "C", "D"];
+
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px;">
+            <span class="badge badge-status">Question ${q.num} of ${list.length}</span>
+            <span style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(q.topic)}</span>
+          </div>
+          <p style="font-weight:700; font-size:1rem; margin-bottom:14px;">${escapeHtml(q.question)}</p>
+          <div>
+            ${q.options
+              .map((opt, idx) => {
+                let cls = "quiz-option";
+                if (quizState.selectedOpt !== null) {
+                  if (idx === q.answerIndex) cls += " correct";
+                  else if (idx === quizState.selectedOpt) cls += " wrong";
+                }
+                return `<button type="button" class="${cls}" data-opt="${idx}" ${quizState.selectedOpt !== null ? "disabled" : ""}>
+                  <strong>${letters[idx]}.</strong> ${escapeHtml(opt)}
+                </button>`;
+              })
+              .join("")}
+          </div>
+          ${
+            quizState.selectedOpt !== null
+              ? `<div class="quiz-explain">
+                  <strong>${quizState.selectedOpt === q.answerIndex ? "✅ Correct!" : "❌ Incorrect"}</strong>
+                  <p style="margin-top:4px;">${escapeHtml(q.explanation)}</p>
+                </div>`
+              : ""
+          }
+        `;
+
+        card.querySelectorAll(".quiz-option").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const chosen = Number(btn.dataset.opt);
+            quizState.selectedOpt = chosen;
+            quizState.sessionAnswered++;
+            state.quizStats.answered++;
+            if (chosen === q.answerIndex) {
+              quizState.sessionCorrect++;
+              state.quizStats.correct++;
+            }
+            saveState();
+            renderQuiz();
+          });
+        });
+      }
+
+      document.getElementById("quizCourseSelect").addEventListener("change", () => {
+        quizState.qIndex = 0;
+        quizState.selectedOpt = null;
+        renderQuiz();
+      });
+
+      document.getElementById("quizQuestionJump").addEventListener("change", (e) => {
+        const val = Math.min(100, Math.max(1, Number(e.target.value) || 1));
+        quizState.qIndex = val - 1;
+        quizState.selectedOpt = null;
+        renderQuiz();
+      });
+
+      document.getElementById("quizPrevBtn").addEventListener("click", () => {
+        quizState.qIndex = (quizState.qIndex - 1 + 100) % 100;
+        quizState.selectedOpt = null;
+        renderQuiz();
+      });
+
+      document.getElementById("quizNextBtn").addEventListener("click", () => {
+        quizState.qIndex = (quizState.qIndex + 1) % 100;
+        quizState.selectedOpt = null;
+        renderQuiz();
+      });
+
+      document.getElementById("quizRandomBtn").addEventListener("click", () => {
+        quizState.qIndex = Math.floor(Math.random() * 100);
+        quizState.selectedOpt = null;
+        renderQuiz();
+      });
+
+      document.getElementById("quizLogMockBtn").addEventListener("click", () => {
+        if (quizState.sessionAnswered === 0) {
+          alert("Answer at least 1 question in this session first!");
+          return;
+        }
+        const pct = Math.round((quizState.sessionCorrect / quizState.sessionAnswered) * 100);
+        const courseId = document.getElementById("quizCourseSelect").value;
+        state.practiceScores.unshift({
+          id: "sc_" + Date.now(),
+          courseId,
+          type: `Q&A Drill (${quizState.sessionAnswered} Qs)`,
+          percent: pct,
+          date: getTodayISO()
+        });
+        quizState.sessionAnswered = 0;
+        quizState.sessionCorrect = 0;
+        saveState();
+        renderAll();
+        alert(`Logged ${pct}% to Practice Scores!`);
+      });
+
+      // 4. STUDY LOG & WEEKLY HOURS CHART
+      document.getElementById("studyLogForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const courseId = document.getElementById("logCourse").value;
+        const minutes = Number(document.getElementById("logMinutes").value);
+        const notes = document.getElementById("logNotes").value.trim();
+
+        state.studyLogs.unshift({
+          id: "lg_" + Date.now(),
+          courseId,
+          minutes,
+          notes,
+          date: getTodayISO()
+        });
+        document.getElementById("logNotes").value = "";
+        saveState();
+        renderAll();
+      });
+
+      function renderStudyLogs() {
+        // Build last 7 days SVG bar chart
+        const days = [];
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date();
+          d.setDate(d.getDate() - i);
+          const iso = d.toISOString().split("T")[0];
+          const label = d.toLocaleDateString(undefined, { weekday: "short" });
+          const mins = state.studyLogs
+            .filter((l) => l.date === iso)
+            .reduce((s, l) => s + Number(l.minutes), 0);
+          days.push({ iso, label, hours: +(mins / 60).toFixed(1) });
+        }
+
+        const maxH = Math.max(2, ...days.map((d) => d.hours));
+        const W = 420;
+        const H = 150;
+        const barW = 36;
+        const gap = 20;
+
+        let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="150" role="img" aria-label="Weekly study hours bar chart">`;
+        days.forEach((d, idx) => {
+          const x = 18 + idx * (barW + gap);
+          const barH = Math.round((d.hours / maxH) * 95);
+          const y = 115 - barH;
+          svg += `
+            <rect x="${x}" y="${y}" width="${barW}" height="${Math.max(4, barH)}" rx="6" fill="var(--primary)"></rect>
+            <text x="${x + barW / 2}" y="${y - 5}" text-anchor="middle" font-size="11" fill="var(--text)">${d.hours}h</text>
+            <text x="${x + barW / 2}" y="135" text-anchor="middle" font-size="11" fill="var(--text-muted)">${d.label}</text>
+          `;
+        });
+        svg += `</svg>`;
+        document.getElementById("weeklyChartBox").innerHTML = svg;
+
+        const hist = document.getElementById("studyLogHistory");
+        if (!state.studyLogs.length) {
+          hist.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem;">No study sessions logged yet.</p>`;
+          return;
+        }
+        hist.innerHTML = state.studyLogs
+          .slice(0, 20)
+          .map((l) => {
+            const c = state.courses.find((x) => x.id === l.courseId);
+            return `
+            <div class="list-row">
+              <div>
+                <strong>${escapeHtml(c ? getDisplayName(c) : "Course")}</strong> • <span>${l.minutes} min</span>
+                <div style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(l.date)} ${l.notes ? "— " + escapeHtml(l.notes) : ""}</div>
+              </div>
+              <button type="button" class="btn btn-sm del-log-btn" data-id="${l.id}" aria-label="Delete log">✕</button>
+            </div>`;
+          })
+          .join("");
+
+        hist.querySelectorAll(".del-log-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.studyLogs = state.studyLogs.filter((l) => l.id !== btn.dataset.id);
+            saveState();
+            renderAll();
+          });
+        });
+      }
+
+      // 5. PRACTICE SCORES & TREND CHART
+      document.getElementById("scoreForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const courseId = document.getElementById("scoreCourse").value;
+        const type = document.getElementById("scoreType").value;
+        const percent = Math.min(100, Math.max(0, Number(document.getElementById("scorePercent").value)));
+
+        state.practiceScores.unshift({
+          id: "sc_" + Date.now(),
+          courseId,
+          type,
+          percent,
+          date: getTodayISO()
+        });
+        document.getElementById("scorePercent").value = "";
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("trendCourseFilter").addEventListener("change", renderScores);
+
+      function renderScores() {
+        const filter = document.getElementById("trendCourseFilter").value;
+        const scores = [...state.practiceScores]
+          .filter((s) => filter === "ALL" || s.courseId === filter)
+          .reverse()
+          .slice(-12);
+
+        const trendBox = document.getElementById("scoreTrendBox");
+        if (scores.length < 1) {
+          trendBox.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem;">Log mock or past-paper scores to see your trend chart.</p>`;
+        } else {
+          const W = 420;
+          const H = 150;
+          const pad = 28;
+          const stepX = scores.length > 1 ? (W - pad * 2) / (scores.length - 1) : 0;
+          const points = scores.map((s, i) => {
+            const x = scores.length === 1 ? W / 2 : pad + i * stepX;
+            const y = H - pad - (s.percent / 100) * (H - pad * 2);
+            return { x, y, pct: s.percent };
+          });
+
+          const poly = points.map((p) => `${p.x},${p.y}`).join(" ");
+          const y50 = H - pad - 0.5 * (H - pad * 2);
+
+          let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="150" role="img" aria-label="Practice exam score trend chart">
+            <line x1="${pad}" y1="${y50}" x2="${W - pad}" y2="${y50}" stroke="var(--danger)" stroke-dasharray="4 4" stroke-width="1.5" />
+            <text x="${W - pad}" y="${y50 - 4}" text-anchor="end" font-size="10" fill="var(--danger)">50% Pass Threshold</text>
+            ${points.length > 1 ? `<polyline fill="none" stroke="var(--primary)" stroke-width="3" points="${poly}" />` : ""}
+            ${points
+              .map(
+                (p) => `
+              <circle cx="${p.x}" cy="${p.y}" r="5" fill="var(--primary)" />
+              <text x="${p.x}" y="${p.y - 8}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">${p.pct}%</text>`
+              )
+              .join("")}
+          </svg>`;
+          trendBox.innerHTML = svg;
+        }
+
+        // Course averages & Weak flags
+        const summary = document.getElementById("courseScoreSummary");
+        summary.innerHTML = state.courses
+          .map((c) => {
+            const list = state.practiceScores.filter((s) => s.courseId === c.id);
+            const avg = getCourseAvgScore(c.id);
+            const weak = isCourseWeak(c.id);
+            return `
+            <div class="list-row">
+              <div>
+                <strong>${escapeHtml(getDisplayName(c))}</strong>
+                <div style="font-size:0.8rem; color:var(--text-muted);">${list.length} attempt(s)</div>
+              </div>
+              <div>
+                ${
+                  avg === null
+                    ? `<span class="badge badge-status">No scores</span>`
+                    : weak
+                    ? `<span class="badge badge-weak">Weak • ${avg}%</span>`
+                    : `<span class="badge badge-mastered">${avg}% Avg</span>`
+                }
+              </div>
+            </div>`;
+          })
+          .join("");
+      }
+
+      // 6. POMODORO TIMER (25 / 5)
+      let pomoMode = "focus"; // "focus" | "break"
+      let pomoSeconds = 25 * 60;
+      let pomoInterval = null;
+
+      function updatePomoUI() {
+        const m = String(Math.floor(pomoSeconds / 60)).padStart(2, "0");
+        const s = String(pomoSeconds % 60).padStart(2, "0");
+        document.getElementById("pomoClock").textContent = `${m}:${s}`;
+        document.getElementById("pomoPhaseLabel").textContent =
+          pomoMode === "focus" ? "Focus Session (25m)" : "Short Break (5m)";
+      }
+
+      document.getElementById("pomoStartBtn").addEventListener("click", () => {
+        if (pomoInterval) return;
+        pomoInterval = setInterval(() => {
+          if (pomoSeconds > 0) {
+            pomoSeconds--;
+            updatePomoUI();
+          } else {
+            clearInterval(pomoInterval);
+            pomoInterval = null;
+            if (pomoMode === "focus") {
+              const courseId = document.getElementById("pomoCourseSelect").value;
+              state.studyLogs.unshift({
+                id: "lg_" + Date.now(),
+                courseId,
+                minutes: 25,
+                notes: "Pomodoro Focus Session",
+                date: getTodayISO()
+              });
+              saveState();
+              renderAll();
+              alert("25-minute Pomodoro complete! Logged to your study log.");
+              pomoMode = "break";
+              pomoSeconds = 5 * 60;
+            } else {
+              alert("Break complete! Ready for next 25m focus session.");
+              pomoMode = "focus";
+              pomoSeconds = 25 * 60;
+            }
+            updatePomoUI();
+          }
+        }, 1000);
+      });
+
+      document.getElementById("pomoPauseBtn").addEventListener("click", () => {
+        clearInterval(pomoInterval);
+        pomoInterval = null;
+      });
+
+      document.getElementById("pomoResetBtn").addEventListener("click", () => {
+        clearInterval(pomoInterval);
+        pomoInterval = null;
+        pomoSeconds = pomoMode === "focus" ? 25 * 60 : 5 * 60;
+        updatePomoUI();
+      });
+
+      document.getElementById("pomoSwitchModeBtn").addEventListener("click", () => {
+        clearInterval(pomoInterval);
+        pomoInterval = null;
+        pomoMode = pomoMode === "focus" ? "break" : "focus";
+        pomoSeconds = pomoMode === "focus" ? 25 * 60 : 5 * 60;
+        updatePomoUI();
+      });
+
+      // EXAM DATE & GOAL MODAL
+      const examModal = document.getElementById("examModal");
+      document.getElementById("editExamDateBtn").addEventListener("click", () => {
+        document.getElementById("inputExamDate").value = state.examDate;
+        document.getElementById("inputDailyGoal").value = state.dailyGoalMinutes;
+        examModal.showModal();
+      });
+
+      document.getElementById("examSettingsForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.examDate = document.getElementById("inputExamDate").value;
+        state.dailyGoalMinutes = Number(document.getElementById("inputDailyGoal").value);
+        saveState();
+        examModal.close();
+        renderAll();
+      });
+
+      // 7. SETTINGS: EXPORT, IMPORT, RESET
+      const settingsModal = document.getElementById("settingsModal");
+      document.getElementById("openSettingsBtn").addEventListener("click", () => settingsModal.showModal());
+
+      document.getElementById("exportJsonBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `hamid-mo-exit-exam-backup-${getTodayISO()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("importJsonInput").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(reader.result);
+            if (!imported || !Array.isArray(imported.courses)) throw new Error("Invalid file");
+            state = imported;
+            saveState();
+            applyTheme();
+            renderAll();
+            settingsModal.close();
+            alert("Progress imported successfully!");
+          } catch (err) {
+            alert("Invalid JSON backup file.");
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("resetAllBtn").addEventListener("click", () => {
+        if (confirm("Are you sure you want to reset all courses, logs, and scores back to defaults (60 days left)?")) {
+          state = createInitialState();
+          saveState();
+          applyTheme();
+          renderAll();
+          settingsModal.close();
+        }
+      });
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderAll() {
+        populateCourseSelects();
+        renderDashboard();
+        renderCourses();
+        renderQuiz();
+        renderStudyLogs();
+        renderScores();
+      }
+
+      // Offline Service Worker registration (self-contained blob fallback when served over HTTP/HTTPS)
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        const swCode = `
+          const CACHE = 'hamid-mo-tracker-v1';
+          self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./']))));
+          self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))));
+        `;
+        const swBlob = new Blob([swCode], { type: "application/javascript" });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+
+      // INIT
+      applyTheme();
+      updatePomoUI();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
